@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shubham Pradip Tangadpalliwar | Robotics & AI Engineer</title>
+  <meta name="description" content="Editorial portfolio of Shubham Pradip Tangadpalliwar, a robotics and AI engineer working across agentic systems, imitation and reinforcement learning, MuJoCo/PyBullet simulation, robot dynamics, and perception.">
+  <meta name="theme-color" content="#f4f1ea">
+
+  <!-- ALTERNATIVE LAYOUT v3 — Editorial / portfolio-magazine. Warm-neutral paper, cool-grey ink. -->
+  <script>
+    const CV_URL = "https://drive.google.com/file/d/13BbALI_nDyZcJ0LbbI9W8qRXLPVGX71v/view?usp=sharing";
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f1ea;
+      --paper-2: #eee9df;
+      --card: #faf8f3;
+      --ink: #232a2e;
+      --ink-soft: #4c565b;
+      --muted: #8a8f8c;
+      --line: rgba(35, 42, 46, 0.14);
+      --line-strong: rgba(35, 42, 46, 0.30);
+      --accent: #9a3b2e;
+      --accent-soft: #c06b4f;
+      --slate: #586a72;
+      --radius: 4px;
+      --max: 1120px;
+      --wide: 1320px;
+      --side: clamp(20px, 5vw, 72px);
+      --mono: "Azeret Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+      --serif: "Newsreader", "Source Serif 4", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 92px; }
+
+    body { margin: 0; color: var(--ink); font-family: var(--sans); background: var(--paper); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    a { color: var(--ink); text-decoration-color: var(--accent-soft); text-underline-offset: 0.18em; }
+    a:hover { color: var(--accent); }
+    img, video { display: block; max-width: 100%; }
+    h1, h2, h3, h4 { margin: 0; letter-spacing: -0.01em; }
+    .serif { font-family: var(--serif); }
+    .label { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+    .accent-label { color: var(--accent); }
+
+    .topbar { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: rgba(244, 241, 234, 0.86); backdrop-filter: blur(16px); }
+    .nav { width: min(var(--wide), calc(100% - (var(--side) * 2))); margin: 0 auto; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; flex-direction: column; line-height: 1.1; text-decoration: none; }
+    .brand strong { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+    .brand span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-link { padding: 8px 12px; border-radius: var(--radius); font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft); text-decoration: none; border: 1px solid transparent; transition: color 160ms ease, border-color 160ms ease; }
+    .nav-link:hover { color: var(--accent); }
+    .nav-link.active { color: var(--ink); border-color: var(--line-strong); }
+    .nav-link.cta { border: 1px solid var(--ink); color: var(--ink); }
+    .nav-link.cta:hover { background: var(--ink); color: var(--paper); }
+
+    main { overflow: hidden; }
+    .wrap-wide { width: min(var(--wide), calc(100% - (var(--side) * 2))); margin: 0 auto; }
+    .section { padding: clamp(56px, 8vw, 110px) 0; }
+
+    .masthead { padding: clamp(48px, 9vw, 120px) 0 clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--line); }
+    .masthead .label { display: block; margin-bottom: clamp(22px, 4vw, 40px); }
+    .masthead h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(42px, 7.4vw, 116px); line-height: 1.02; letter-spacing: -0.022em; max-width: 17ch; }
+    .masthead h1 em { font-style: italic; color: var(--accent); }
+    .lede { margin: clamp(28px, 4vw, 44px) 0 0; max-width: 60ch; font-size: clamp(18px, 1.6vw, 22px); color: var(--ink-soft); line-height: 1.5; }
+    .masthead-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(30px, 4vw, 48px); }
+    .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: var(--radius); font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: transparent; transition: background 160ms ease, color 160ms ease; }
+    .btn:hover { background: var(--ink); color: var(--paper); }
+    .btn.solid { background: var(--ink); color: var(--paper); }
+    .btn.solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .masthead-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(34px, 5vw, 60px); }
+    .sec-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.02em; max-width: 18ch; }
+    .sec-head .label { white-space: nowrap; }
+
+    .feature { border-top: 1px solid var(--ink); padding-top: clamp(28px, 4vw, 48px); margin-top: clamp(48px, 7vw, 96px); }
+    .feature:first-of-type { margin-top: 0; }
+    .feature-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+    .feature.flip .feature-text { order: 2; }
+    .feature-index { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 18px; }
+    .feature-text h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.6vw, 50px); line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .feature-text .role-line { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .feature-text p { color: var(--ink-soft); font-size: 17px; margin: 0 0 16px; }
+    .pts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 0; }
+    .pts li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .pts .n { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 2px; }
+    .pts strong { display: block; font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+    .pts span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .chip { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 11px; }
+    .status-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 11px; margin-bottom: 14px; }
+    .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .lnk { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 13px; border-radius: var(--radius); border: 1px solid var(--line-strong); color: var(--ink-soft); background: transparent; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: background 150ms ease, color 150ms ease, border-color 150ms ease; }
+    .lnk:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .lnk svg { width: 15px; height: 15px; fill: currentColor; }
+    .lnk img { width: 16px; height: 16px; }
+
+    /* Media bento: media grouped beside the copy. */
+    .media-bento { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); grid-auto-rows: 116px; gap: 10px; margin-top: clamp(24px, 3vw, 0px); }
+    .media-bento.fill { align-self: stretch; height: 100%; grid-auto-rows: minmax(116px, 1fr); }
+    .tile { position: relative; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #e7e2d7; cursor: zoom-in; padding: 0; font: inherit; text-align: left; display: block; }
+    .tile.lead { grid-column: span 6; grid-row: span 2; }
+    .tile.half { grid-column: span 3; grid-row: span 2; }
+    .tile.third { grid-column: span 2; grid-row: span 2; }
+    .tile img, .tile video { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+    .tile:hover img, .tile:hover video { transform: scale(1.03); }
+    .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 11px; display: flex; justify-content: space-between; gap: 8px; align-items: center; background: linear-gradient(0deg, rgba(20,24,26,0.72), transparent); color: #f4f1ea; font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .play { position: absolute; top: 10px; right: 10px; width: 30px; height: 26px; display: grid; place-items: center; border-radius: var(--radius); background: rgba(20,24,26,0.7); color: #fff; font-size: 10px; }
+
+    .media-modal { width: min(1080px, calc(100vw - 34px)); max-height: min(88vh, 860px); padding: 0; border: 1px solid var(--ink); border-radius: var(--radius); background: #16191b; color: #f4f1ea; }
+    .media-modal::backdrop { background: rgba(35, 42, 46, 0.6); backdrop-filter: blur(6px); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 12px 14px; border-bottom: 1px solid rgba(244,241,234,0.16); font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .modal-head button { width: 32px; height: 32px; border: 1px solid rgba(244,241,234,0.3); border-radius: var(--radius); background: transparent; color: #f4f1ea; cursor: pointer; font-size: 17px; }
+    .modal-body { display: grid; place-items: center; padding: 12px; }
+    .modal-body img, .modal-body video { max-width: 100%; max-height: calc(88vh - 92px); border-radius: var(--radius); background: #000; }
+
+    .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 22px); }
+    .more-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--card); text-decoration: none; color: var(--ink); transition: transform 180ms ease, border-color 180ms ease; }
+    .more-card:hover { transform: translateY(-3px); border-color: var(--ink); color: var(--ink); }
+
+    .more-media { aspect-ratio: 16/10; overflow: hidden; background: #e7e2d7; border-bottom: 1px solid var(--line); }
+    .more-media img { width: 100%; height: 100%; object-fit: cover; }
+    .more-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .more-body h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.08; }
+    .more-body p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+    .more-foot { margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+    /* Horizontal scroll slider for the more-work cards. */
+    .slider-wrap { position: relative; }
+    .more-grid {
+      display: flex; gap: clamp(14px, 2vw, 22px);
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; padding-bottom: 0;
+      scrollbar-width: none;
+    }
+    .more-grid::-webkit-scrollbar { display: none; }
+    .more-card {
+      flex: 0 0 clamp(280px, 30vw, 340px); scroll-snap-align: start;
+      display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid var(--line-strong); border-radius: var(--radius);
+      background: var(--card); text-decoration: none; color: var(--ink);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+    .more-card:hover { transform: translateY(-3px); border-color: var(--ink); color: var(--ink); }
+    .more-media { aspect-ratio: 16/10; overflow: hidden; background: #e7e2d7; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+    .more-media img { width: 100%; height: 100%; object-fit: cover; }
+    button.more-card { appearance: none; cursor: pointer; font: inherit; text-align: left; }
+
+    /* Info popup for the thesis project — light theme, distinct from the dark media lightbox. */
+    .info-modal { width: min(920px, calc(100vw - 34px)); max-height: min(88vh, 820px); padding: 0; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+    .info-modal[open] { display: flex; flex-direction: column; }
+    .info-modal::backdrop { background: rgba(35, 42, 46, 0.55); backdrop-filter: blur(6px); }
+    .info-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 20px 22px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+    .info-head h3 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 6px; }
+    .info-head button { width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: transparent; color: var(--ink); cursor: pointer; font-size: 17px; flex-shrink: 0; }
+    .info-head button:hover { background: var(--ink); color: var(--paper); }
+    .info-body { padding: 20px 22px 28px; overflow-y: auto; }
+    .info-body > p { color: var(--ink-soft); font-size: 15px; margin: 0 0 18px; }
+    .info-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .info-stat { border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 9px 14px; }
+    .info-stat b { display: block; font-size: 18px; color: var(--accent); font-weight: 600; }
+    .info-stat span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .info-h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 26px 0 12px; border-top: 1px solid var(--line); padding-top: 18px; }
+    .info-h4:first-of-type { margin-top: 0; }
+    .info-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .info-gallery button { padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: #e7e2d7; cursor: zoom-in; display: block; width: 100%; text-align: left; }
+    .info-gallery img { width: 100%; height: 170px; object-fit: cover; display: block; transition: transform 300ms ease; }
+    .info-gallery button:hover img { transform: scale(1.04); }
+    .info-cap { display: block; padding: 8px 10px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); border-top: 1px solid var(--line); background: var(--card); }
+    .slider-btn {
+      display: none; position: absolute; top: calc(50% - 16px); transform: translateY(-50%);
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-strong);
+      background: var(--card); cursor: pointer; font-size: 16px; color: var(--ink);
+      align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(35,42,46,0.12);
+      transition: border-color 150ms ease, background 150ms ease; z-index: 2;
+    }
+    .slider-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .slider-btn.prev { left: -20px; }
+    .slider-btn.next { right: -20px; }
+    @media (min-width: 680px) { .slider-btn { display: flex; } }
+
+    .exp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.46fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+    .rows { border-top: 1px solid var(--ink); }
+    .row { display: grid; grid-template-columns: 180px 1fr; gap: clamp(14px, 3vw, 40px); padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .row time { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .row h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); }
+    .row .meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 6px 0 10px; }
+    .row p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+    .grp { margin: 0 0 4px; }
+    .grp.spaced { margin-top: 40px; }
+    .stack { display: grid; gap: 18px; }
+    .skill { border-top: 1px solid var(--line); padding-top: 16px; }
+    .skill h4 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+    .skill p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+    .contact { border-top: 1px solid var(--ink); }
+    .contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 0.5fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
+    .contact h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.02em; max-width: 16ch; }
+    .contact p { color: var(--ink-soft); max-width: 56ch; }
+    .clist { display: grid; gap: 0; }
+    .clist a, .clist span { display: flex; justify-content: space-between; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); color: var(--ink); font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; }
+    .clist a:hover { color: var(--accent); }
+    .clist small { color: var(--muted); }
+    footer { padding: 30px 0 60px; color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 700ms ease, transform 700ms ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 1000px) {
+      .feature-top, .exp, .contact-inner { grid-template-columns: 1fr; }
+      .feature.flip .feature-text { order: 0; }
+    }
+    @media (max-width: 680px) {
+      .nav { flex-direction: column; align-items: flex-start; padding: 12px 0; min-height: 0; }
+      .nav-links { justify-content: flex-start; }
+      .row { grid-template-columns: 1fr; gap: 6px; }
+      .media-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+      .tile.lead, .tile.half, .tile.third { grid-column: span 1; grid-row: span 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; scroll-behavior: auto !important; transition-duration: 1ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <strong>Shubham Tangadpalliwar</strong>
+        <span>Robotics and AI Engineer</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#work" data-spy="work">Projects</a>
+        <a class="nav-link" href="#more" data-spy="more">More</a>
+        <a class="nav-link" href="#experience" data-spy="experience">Experience</a>
+        <a class="nav-link" href="#contact" data-spy="contact">Contact</a>
+        <a class="nav-link cta" href="#" id="cvLinkNav" target="_blank" rel="noopener noreferrer">CV</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="masthead">
+      <div class="wrap-wide">
+        <h1 class="serif masthead-title">Robotics and AI Engineer</h1>
+        <span class="label accent-label" style="display:block; margin:18px 0 0;">Cham, Germany</span>
+        <p class="lede">
+          I am a robotics and AI engineer with a mechatronics background and industrial experience
+          spanning automotive and manufacturing automation. My work bridges classical robotics,
+          conventional robot programming, motion planning, and control, with modern learning-based
+          methods such as reinforcement learning and vision-language-action policies, supported by
+          simulation and digital prototyping. I care most about building systems that move reliably
+          from the work cell to real-world deployment.
+        </p>
+        <div class="masthead-foot">
+          <a class="btn solid" href="#work">View selected work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+          <span class="masthead-meta">Industrial robotics &middot; RL and VLA policies &middot; Simulation and sim-to-real</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="section" id="work">
+      <div class="wrap-wide">
+        <div class="sec-head reveal">
+          <h2 class="serif">Projects</h2>
+          <span class="label"></span>
+        </div>
+
+        <!-- FEATURE 01: Ronin modular humanoid -->
+        <article class="feature reveal" id="ronin">
+          <div class="feature-top">
+            <div class="feature-text">
+              <p class="feature-index">Humanoid robotics &middot; Mechanical design</p>
+              <span class="status-pill">Ongoing</span>
+              <h3 class="serif">Ronin: Modular Humanoid with Robu Head</h3>
+              <p class="role-line">3D-printed design &middot; Low-cost bus servos &middot; RL walking in MuJoCo</p>
+              <p>
+                One modular robot that grows from a desk companion into a walking humanoid. Robu, the head,
+                sits on a desk dock on its own; add the torso and two arms for a bimanual workstation, or the
+                legs for the full 26-servo, 5 kg humanoid. The modules join with the same twist-lock and
+                share one set of parts.
+              </p>
+              <p>
+                <strong>Current status:</strong> design v0.12.3 is tested in simulation, covering gait, joint loads
+                and part strength. The hardware version is upcoming.
+              </p>
+              <ul class="pts">
+                <li><span class="n">01</span><div><strong>Leg design driven by servo load</strong><span>A 2.1:1 crank raises hip-roll torque from the same servo, stronger STS3250 servos drive the knees, and two servos share each ankle for pitch and roll. Moving the hip pitch axis back cut its load from 1.09 to 0.72 of the servo rating on a planned 12 cm/s walk.</span></div></li>
+                <li><span class="n">02</span><div><strong>Walking policy under real torque limits</strong><span>PPO adds corrections to a planned gait at 50 Hz, using only signals the real robot could measure. In simulation the humanoid stays up in 152 of 175 test runs and the legs-only biped in 158 of 175, at up to about 20 cm/s. Road bumps and higher platforms are the next training stage.</span></div></li>
+                <li><span class="n">03</span><div><strong>Interchangeable hands and head</strong><span>A quick-change wrist takes a parallel jaw or an adaptive three-finger hand. The head fits a depth or Pi camera, with two round displays or one flat one.</span></div></li>
+                <li><span class="n">04</span><div><strong>One computer, one control program</strong><span>A Jetson, in the chest or on the desk, is planned to run every version. The control program, tested in simulation, detects which modules are plugged in.</span></div></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">CAD</span><span class="chip">MuJoCo</span><span class="chip">PPO / Stable-Baselines3</span><span class="chip">LeRobot SO-101</span><span class="chip">Feetech STS3215</span><span class="chip">Jetson</span>
+              </div>
+              <div class="links">
+                <a class="lnk" href="https://github.com/shubhamt2897/ronin_Robu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 98 96" aria-hidden="true"><path d="M48.85 0C21.89 0 0 21.89 0 48.85c0 21.58 13.99 39.86 33.41 46.32 2.44.45 3.34-1.06 3.34-2.35 0-1.16-.04-5.01-.07-9.09-13.59 2.95-16.46-5.77-16.46-5.77-2.22-5.64-5.43-7.14-5.43-7.14-4.44-3.03.34-2.97.34-2.97 4.91.35 7.49 5.04 7.49 5.04 4.36 7.47 11.43 5.31 14.22 4.06.44-3.16 1.71-5.31 3.11-6.53-10.85-1.23-22.27-5.43-22.27-24.16 0-5.34 1.91-9.7 5.04-13.12-.51-1.24-2.18-6.21.48-12.94 0 0 4.11-1.31 13.45 5.01a46.68 46.68 0 0 1 24.49 0c9.33-6.32 13.43-5.01 13.43-5.01 2.67 6.73.99 11.7.49 12.94 3.14 3.42 5.03 7.78 5.03 13.12 0 18.78-11.44 22.91-22.33 24.12 1.76 1.52 3.32 4.5 3.32 9.07 0 6.55-.06 11.83-.06 13.44 0 1.3.88 2.82 3.37 2.34 19.4-6.47 33.36-24.74 33.36-46.31C97.7 21.89 75.82 0 48.85 0Z"/></svg>Source</a>
+                <a class="lnk" href="https://github.com/shubhamt2897/ronin_Robu/blob/main/docs/DESIGN.md" target="_blank" rel="noopener noreferrer">Design journey</a>
+                <a class="lnk" href="https://github.com/shubhamt2897/ronin_Robu/blob/main/learning/README.md" target="_blank" rel="noopener noreferrer">Walking results</a>
+              </div>
+            </div>
+
+            <div class="media-bento" style="display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:130px; gap:10px;" aria-label="Ronin humanoid media">
+              <button class="tile" style="grid-column:span 6; grid-row:span 3;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/learning/images/terrain.mp4" data-poster="assets/ronin/terrain_poster.jpg" data-title="Ronin humanoid walking over rough ground, small steps and hills in simulation">
+                <video muted playsinline preload="metadata" poster="assets/ronin/terrain_poster.jpg"><source src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/learning/images/terrain.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Walking on uneven ground</span><span>Open</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/docs/images/versions/v0.12.3/desk_companion.png" data-title="Desk companion: Robu head on the dock, 2 servos, 0.80 kg">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/docs/images/versions/v0.12.3/desk_companion.png" alt="Robu head with a gold crescent crest on a black desk dock">
+                <span class="cap"><span>Companion</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/docs/images/versions/v0.12.3/desk_bimanual.png" data-title="Desk bimanual: head, torso and two arms, 14 servos, 3.21 kg">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/docs/images/versions/v0.12.3/desk_bimanual.png" alt="Ronin upper body with two arms mounted on the desk dock">
+                <span class="cap"><span>Bimanual</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/docs/images/versions/v0.12.3/humanoid.png" data-title="Humanoid: legs, torso, arms and head, 26 servos, 5.02 kg">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/docs/images/versions/v0.12.3/humanoid.png" alt="Full Ronin humanoid standing with one arm reaching forward">
+                <span class="cap"><span>Humanoid</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 3; grid-row:span 2;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/learning/images/biped.mp4" data-poster="assets/ronin/biped_poster.jpg" data-title="Biped walking: legs and pelvis only, in simulation">
+                <video muted playsinline preload="metadata" poster="assets/ronin/biped_poster.jpg"><source src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/learning/images/biped.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Biped walking</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 3; grid-row:span 2;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/docs/images/versions/v0.12.3/movement_tests.mp4" data-poster="assets/ronin/movement_poster.jpg" data-title="Movement tests: head, squat, walk and picking up 200 g">
+                <video muted playsinline preload="metadata" poster="assets/ronin/movement_poster.jpg"><source src="https://raw.githubusercontent.com/shubhamt2897/ronin_Robu/main/docs/images/versions/v0.12.3/movement_tests.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Movement tests</span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURE 02: Humanoid Locomotion -->
+        <article class="feature flip reveal" id="humanoid">
+          <div class="feature-top">
+            <div class="feature-text">
+              <p class="feature-index">Humanoid robotics &middot; Reinforcement learning</p>
+              <!--<span class="status-pill">Ongoing</span>-->
+              <h3 class="serif">Robust Humanoid Locomotion : Unitree G1</h3>
+              <p class="role-line">Proprioception-only walking policy &middot; PPO in MuJoCo &middot; Domain randomization</p>
+              <p>
+                A walking policy for the Unitree G1 humanoid (29-DOF), trained with PPO in MuJoCo. The
+                goal is a policy robust to disturbances it has to infer from its own senses &mdash; pushes,
+                shifted payload, uneven ground &mdash; using only proprioception (joint angles/velocities,
+                IMU, its own recent actions), the same limited information real hardware would have. No
+                cameras, no privileged state at deployment time.
+              </p>
+              <p>
+                <strong>Current status:</strong> the latest runs (v12, v12.1) take real alternating steps, guided by a
+                0.8 s gait clock. Under equal evaluation they stay up about 60 control steps against 39.5 for an
+                untrained network, and v12 cuts airborne time from 28.2% to 4.6%. Slowing the step cadence is the next
+                lever towards sustained walking.
+              </p>
+              <ul class="pts">
+                <li><span class="n">01</span><div><strong>Asymmetric actor-critic</strong><span>The deployed policy sees only what real hardware could sense; the training-time-only critic additionally sees privileged simulator state (true velocity, ground-reaction forces, exact randomized payload/friction) for a sharper learning signal without leaking into the deployed policy.</span></div></li>
+                <li><span class="n">02</span><div><strong>Domain randomization from the start</strong><span>Payload mass/CoM and external pushes are randomized during training so the policy has to infer disturbances from proprioception alone, ahead of any hardware transfer.</span></div></li>
+                <li><span class="n">03</span><div><strong>Reward shaping, tracked run by run</strong><span>Rebalancing the alive bonus (v6) gave better velocity tracking in half the iterations of v3. A later reward regression (v10) was traced to a negative correlation between reward and episode length; v12.1 brought that to +0.98.</span></div></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Unitree G1</span><span class="chip">MuJoCo</span><span class="chip">PPO / rsl_rl</span><span class="chip">Domain Randomization</span><span class="chip">Asymmetric Actor-Critic</span>
+              </div>
+              <div class="links">
+                <a class="lnk" href="https://github.com/shubhamt2897/Humanoid_LocomotioN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 98 96" aria-hidden="true"><path d="M48.85 0C21.89 0 0 21.89 0 48.85c0 21.58 13.99 39.86 33.41 46.32 2.44.45 3.34-1.06 3.34-2.35 0-1.16-.04-5.01-.07-9.09-13.59 2.95-16.46-5.77-16.46-5.77-2.22-5.64-5.43-7.14-5.43-7.14-4.44-3.03.34-2.97.34-2.97 4.91.35 7.49 5.04 7.49 5.04 4.36 7.47 11.43 5.31 14.22 4.06.44-3.16 1.71-5.31 3.11-6.53-10.85-1.23-22.27-5.43-22.27-24.16 0-5.34 1.91-9.7 5.04-13.12-.51-1.24-2.18-6.21.48-12.94 0 0 4.11-1.31 13.45 5.01a46.68 46.68 0 0 1 24.49 0c9.33-6.32 13.43-5.01 13.43-5.01 2.67 6.73.99 11.7.49 12.94 3.14 3.42 5.03 7.78 5.03 13.12 0 18.78-11.44 22.91-22.33 24.12 1.76 1.52 3.32 4.5 3.32 9.07 0 6.55-.06 11.83-.06 13.44 0 1.3.88 2.82 3.37 2.34 19.4-6.47 33.36-24.74 33.36-46.31C97.7 21.89 75.82 0 48.85 0Z"/></svg>Source</a>
+                <a class="lnk" href="https://huggingface.co/buckets/Drew0681/mhn_Loc_PPO_RL" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="">Checkpoints</a>
+                <a class="lnk" href="https://wandb.ai/shubhamt2897-hochschule-schmalkalden/g1_robust_locomotion" target="_blank" rel="noopener noreferrer">Training runs</a>
+              </div>
+            </div>
+
+            <div class="media-bento" style="display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:130px; gap:10px;" aria-label="Humanoid locomotion media">
+              <button class="tile" style="grid-column:span 6; grid-row:span 3;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/v121_mjx_best/model_1798_20260904_075904.mp4" data-title="Latest run: v12.1, gait clock with clock-gated foot clearance, 60 s with automatic resets">
+                <video muted playsinline preload="metadata"><source src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/v121_mjx_best/model_1798_20260904_075904.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Latest run &mdash; v12.1</span><span>Open</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 3; grid-row:span 2;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/progression/01_random_init.mp4" data-title="Random init: no training, collapses within about a second">
+                <video muted playsinline preload="metadata"><source src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/progression/01_random_init.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Random init</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 3; grid-row:span 2;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/progression/02_v3_5000iter_old_reward.mp4" data-title="v3: 5000 iterations, old reward, stiff defensive stance">
+                <video muted playsinline preload="metadata"><source src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/progression/02_v3_5000iter_old_reward.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>v3 &mdash; old reward</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 3; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/results/episode_length_comparison.png" data-title="Episode length across all training runs">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/results/episode_length_comparison.png" alt="Episode length training curves for every run">
+                <span class="cap"><span>Episode length</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 3; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/results/tracking_quality_comparison.png" data-title="Velocity-tracking quality across all training runs">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/Humanoid_LocomotioN/main/media/results/tracking_quality_comparison.png" alt="Velocity-tracking quality training curves for every run">
+                <span class="cap"><span>Tracking quality</span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURE 03: Dual-Arm Supermarket Simulation -->
+        <article class="feature reveal" id="supermarket">
+          <div class="feature-top">
+            <div class="feature-text">
+              <p class="feature-index">Simulation &middot; Robot learning data</p>
+              <span class="status-pill">Ongoing</span>
+              <h3 class="serif">Dual-Arm Supermarket Simulation</h3>
+              <p class="role-line">MuJoCo shelf restocking &middot; OpenArm v2 bimanual &middot; VLA data collection</p>
+              <p>
+                A procedurally generated MuJoCo supermarket aisle for collecting bimanual VLA demonstrations on
+                a shelf-restocking task: a dual-arm OpenArm v2 on a rotating lift tower, 359 scanned products, and
+                eight RGB-D cameras. Camera-based teleoperation now runs end to end. A webcam reads your body with
+                MediaPipe, the tower and both arms follow, and it has been driven to reach into the roll cage. The
+                simulator itself is ready for data collection, with deterministic state and RGB-D per camera and an
+                external recorder plugging into a passive viewer loop. Teleoperation is the open problem.
+              </p>
+              <ul class="pts">
+                <li><span class="n">01</span><div><strong>Procedural scene and robot assembly</strong><span>Aisle generated from parameters in Python; tower and arms joined in memory with MjSpec. 18 actuators, 5&times; realtime on CPU.</span></div></li>
+                <li><span class="n">02</span><div><strong>Physics tuned for manipulation</strong><span>Product masses derived from mesh volume and checked against density bands; only reachable items are dynamic, with primitive colliders for speed.</span></div></li>
+                <li><span class="n">03</span><div><strong>Camera teleoperation, running live</strong><span>MediaPipe Holistic landmarks retargeted in closed form to the 18 joints. Crouch lowers the carriage, shoulders yaw the tower, a pinch closes a gripper. Verified against MuJoCo forward kinematics to ~1e-13; commands go to position actuators, never to qpos.</span></div></li>
+                <li><span class="n">04</span><div><strong>Tested, and where it tops out</strong><span>Monocular RGB tracking will not scale to reliable demonstrations. The pose model returns all 33 landmarks whether or not it can see them, so an occluded arm is inferred, typically mirrored from the visible side. Weak monocular depth leaves torso yaw and the limb twists poorly observable, so control jitters. Joint-angle retargeting also reproduces posture, not end-effector pose, so placement is not dexterous enough to record from. A Cartesian/IK control mode with a clutch is the next step.</span></div></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">MuJoCo</span><span class="chip">MjSpec</span><span class="chip">OpenArm v2</span><span class="chip">RGB-D</span><span class="chip">MediaPipe</span><span class="chip">OpenCV</span><span class="chip">Teleoperation</span>
+              </div>
+              <div class="links">
+                <a class="lnk" href="https://github.com/shubhamt2897/mujoco-supermarket-sim-asset-dc" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 98 96" aria-hidden="true"><path d="M48.85 0C21.89 0 0 21.89 0 48.85c0 21.58 13.99 39.86 33.41 46.32 2.44.45 3.34-1.06 3.34-2.35 0-1.16-.04-5.01-.07-9.09-13.59 2.95-16.46-5.77-16.46-5.77-2.22-5.64-5.43-7.14-5.43-7.14-4.44-3.03.34-2.97.34-2.97 4.91.35 7.49 5.04 7.49 5.04 4.36 7.47 11.43 5.31 14.22 4.06.44-3.16 1.71-5.31 3.11-6.53-10.85-1.23-22.27-5.43-22.27-24.16 0-5.34 1.91-9.7 5.04-13.12-.51-1.24-2.18-6.21.48-12.94 0 0 4.11-1.31 13.45 5.01a46.68 46.68 0 0 1 24.49 0c9.33-6.32 13.43-5.01 13.43-5.01 2.67 6.73.99 11.7.49 12.94 3.14 3.42 5.03 7.78 5.03 13.12 0 18.78-11.44 22.91-22.33 24.12 1.76 1.52 3.32 4.5 3.32 9.07 0 6.55-.06 11.83-.06 13.44 0 1.3.88 2.82 3.37 2.34 19.4-6.47 33.36-24.74 33.36-46.31C97.7 21.89 75.82 0 48.85 0Z"/></svg>Source</a>
+                <a class="lnk" href="https://github.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/blob/master/teleop/README.md" target="_blank" rel="noopener noreferrer">Teleop write-up</a>
+              </div>
+            </div>
+
+            <div class="media-bento" style="display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:130px; gap:10px;" aria-label="Supermarket simulation media">
+              <button class="tile" style="grid-column:span 6; grid-row:span 3;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/media/teleop_live.mp4" data-poster="assets/supermarket/teleop_live_poster.jpg" data-title="Live teleoperation in the aisle: operator on a phone camera drives both arms toward the roll cage">
+                <video muted playsinline preload="metadata" poster="assets/supermarket/teleop_live_poster.jpg"><source src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/media/teleop_live.mp4" type="video/mp4"></video>
+                <span class="cap"><span>Live teleoperation</span><span>Open</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 3; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/figures/hero_aisle.png" data-title="OpenArm v2 on the lift tower reaching into a stocked gondola">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/figures/hero_aisle.png" alt="Robot arm on a lift tower reaching into a stocked supermarket shelf beside a roll cage">
+                <span class="cap"><span>Supermarket aisle</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 3; grid-row:span 2;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/media/teleop_robot_only.mp4" data-poster="assets/supermarket/teleop_robot_only_poster.jpg" data-title="Robot-only bench: the operator moves, the tower and both arms copy the pose">
+                <video muted playsinline preload="metadata" poster="assets/supermarket/teleop_robot_only_poster.jpg"><source src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/media/teleop_robot_only.mp4" type="video/mp4"></video>
+                <span class="cap"><span>Pose mapping on the bench</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/figures/sensor_map.png" data-title="On-board cameras: tower eye and two wrist cameras">
+                <img style="object-fit:contain; background:#10131a;" src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/figures/sensor_map.png" alt="Robot front view with tower and wrist camera feeds beside their mounts">
+                <span class="cap"><span>On-board cameras</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/figures/teleop_synthetic_stages.png" data-title="One motion at a time: the scripted operator beside the robot posture each pose drives">
+                <img style="object-fit:contain; background:#10131a;" src="https://raw.githubusercontent.com/shubhamt2897/mujoco-supermarket-sim-asset-dc/master/docs/figures/teleop_synthetic_stages.png" alt="Scripted operator poses beside the robot posture each one drives">
+                <span class="cap"><span>Teleop retargeting</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="image" data-src="assets/supermarket/fixed_cameras.png" data-title="Fixed observation cameras: shelf front and overhead">
+                <img style="object-fit:contain; background:#10131a;" src="assets/supermarket/fixed_cameras.png" alt="Shelf-front and overhead fixed camera views of the aisle">
+                <span class="cap"><span>Fixed cameras</span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURE 04: Assistive Robot -->
+        <article class="feature flip reveal" id="voicebot">
+          <div class="feature-top">
+            <div class="feature-text">
+              <p class="feature-index">Agentic robotics &middot;  </p>
+              <h3 class="serif">Assistive Robot: Agentic Skill Library</h3>
+              <p class="role-line">Robotics Skill Library using NormaCore Hardware and Station API</p>
+              <p>
+                A voice and chat - commanded assistive robot: an agent that perceives its environment
+                through the robot's cameras, plans physical actions, and executes tasks autonomously
+                while recovering from failures. Give it a goal in plain language and it figures out the
+                steps; Claude doesn't just execute, it orchestrates. A full perceive &rarr; decide
+                &rarr; act &rarr; verify pipeline, not a scripted demo.
+              </p>
+              <p>
+                The design is a modular agentic skill library: left unspecified, Claude chooses between a
+                learned policy (SmolVLA, Pi0.x) and classical control (visual-servoing or IK with object
+                pose and motion planning), or you pick a skill and Claude runs the orchestration.
+              </p>
+              <ul class="pts">
+                <li><span class="n">01</span><div><strong>Natural-language goal to action</strong><span>Speak or type a goal and the agent locates, picks, places, stacks, drags, and points.</span></div></li>
+                <li><span class="n">02</span><div><strong>Modular agentic skill library</strong><span>Claude selects between learned policies and classical control, or the user picks a skill directly.</span></div></li>
+                <li><span class="n">03</span><div><strong>Claude brain over MCP, voice optional</strong><span>Claude Agent SDK drives the NormaCore Station API as an MCP server; optional STT&rarr;Claude&rarr;ElevenLabs voice loop. First autonomous pick-and-place on hardware.</span></div></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Claude Agent SDK</span><span class="chip">MCP</span><span class="chip">SmolVLA</span><span class="chip">LeRobot</span><span class="chip">ElevenLabs</span>
+              </div>
+              <div class="links">
+                <a class="lnk" href="https://github.com/Jaseelkt007/Robotics_berlin_hack" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 98 96" aria-hidden="true"><path d="M48.85 0C21.89 0 0 21.89 0 48.85c0 21.58 13.99 39.86 33.41 46.32 2.44.45 3.34-1.06 3.34-2.35 0-1.16-.04-5.01-.07-9.09-13.59 2.95-16.46-5.77-16.46-5.77-2.22-5.64-5.43-7.14-5.43-7.14-4.44-3.03.34-2.97.34-2.97 4.91.35 7.49 5.04 7.49 5.04 4.36 7.47 11.43 5.31 14.22 4.06.44-3.16 1.71-5.31 3.11-6.53-10.85-1.23-22.27-5.43-22.27-24.16 0-5.34 1.91-9.7 5.04-13.12-.51-1.24-2.18-6.21.48-12.94 0 0 4.11-1.31 13.45 5.01a46.68 46.68 0 0 1 24.49 0c9.33-6.32 13.43-5.01 13.43-5.01 2.67 6.73.99 11.7.49 12.94 3.14 3.42 5.03 7.78 5.03 13.12 0 18.78-11.44 22.91-22.33 24.12 1.76 1.52 3.32 4.5 3.32 9.07 0 6.55-.06 11.83-.06 13.44 0 1.3.88 2.82 3.37 2.34 19.4-6.47 33.36-24.74 33.36-46.31C97.7 21.89 75.82 0 48.85 0Z"/></svg>Source</a>
+                <a class="lnk" href="https://huggingface.co/captainjaseel/smolvla-cube-8dim" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="">Model</a>
+                <a class="lnk" href="https://huggingface.co/datasets/shubhamt0802/Berlin-Rob-hack-dataset" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="">Dataset</a>
+                <a class="lnk" href="https://youtu.be/gKlwgUW2sTE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.5 15.5v-7l6.5 3.5-6.5 3.5Z"/></svg>Demo</a>
+              </div>
+            </div>
+
+            <div class="media-bento fill" aria-label="Assistive robot media">
+              <button class="tile lead" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/Video%20Project%205%20(1).mp4" data-poster="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/inf.png" data-title="Autonomous pick-and-place on hardware">
+                <video muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/inf.png"><source src="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/Video%20Project%205%20(1).mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Live demo &mdash; autonomous pick and place</span><span>Open</span></span>
+              </button>
+              <button class="tile lead" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/Web_UI.png" data-title="Operator web UI: chat, voice, and camera view">
+                <img src="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/Web_UI.png" alt="Operator web dashboard with chat, voice panel, and camera feed">
+                <span class="cap"><span>Operator web UI</span><span>Open</span></span>
+              </button>
+              <button class="tile half" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/f76795eb-af91-4796-b8ae-18eb59c312f2.png" data-title="NormaCore arm and camera rig">
+                <img src="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/f76795eb-af91-4796-b8ae-18eb59c312f2.png" alt="NormaCore robot arm with overhead and side cameras on a tabletop station">
+                <span class="cap"><span>Station setup</span></span>
+              </button>
+              <button class="tile half" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/inf.png" data-title="Overhead-camera inference view used for grid control">
+                <img src="https://raw.githubusercontent.com/Jaseelkt007/Robotics_berlin_hack/main/Images/inf.png" alt="Overhead camera inference view mapping a target pixel to robot waypoints">
+                <span class="cap"><span>Inference view</span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURE 05: LeHarvester -->
+        <article class="feature reveal" id="leharvester">
+          <div class="feature-top">
+            <div class="feature-text">
+              <p class="feature-index">Imitation learning &middot; </p>
+              <h3 class="serif">LeHarvester</h3>
+              <p class="role-line">Autonomous fruit harvesting &middot; LeRobot SO-101</p>
+              <p>
+                An autonomous fruit-harvesting prototype using the LeRobot SO-101 leader-follower setup,
+                custom cutting hardware, dual-camera demonstrations, and learned manipulation policies.
+              </p>
+              <ul class="pts">
+                <li><span class="n">01</span><div><strong>Teleoperation to dataset</strong><span>Multimodal demonstrations with front and wrist cameras plus proprioceptive state via LeRobot.</span></div></li>
+                <li><span class="n">02</span><div><strong>Policy training and rollout</strong><span>ACT and SmolVLA trained with Hugging Face and AWS workflows, deployed on the live arm.</span></div></li>
+                <li><span class="n">03</span><div><strong>Hardware and telemetry</strong><span>Custom gripper, CAD, ESP32 hall-sensor telemetry, dashboard monitoring, Telegram alerts.</span></div></li>
+              </ul>
+              <div class="chips"><span class="chip">SO-101</span><span class="chip">ACT</span><span class="chip">SmolVLA</span><span class="chip">ESP32</span></div>
+              <div class="links">
+                <a class="lnk" href="https://github.com/shubhamt2897/LeHarvester" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 98 96" aria-hidden="true"><path d="M48.85 0C21.89 0 0 21.89 0 48.85c0 21.58 13.99 39.86 33.41 46.32 2.44.45 3.34-1.06 3.34-2.35 0-1.16-.04-5.01-.07-9.09-13.59 2.95-16.46-5.77-16.46-5.77-2.22-5.64-5.43-7.14-5.43-7.14-4.44-3.03.34-2.97.34-2.97 4.91.35 7.49 5.04 7.49 5.04 4.36 7.47 11.43 5.31 14.22 4.06.44-3.16 1.71-5.31 3.11-6.53-10.85-1.23-22.27-5.43-22.27-24.16 0-5.34 1.91-9.7 5.04-13.12-.51-1.24-2.18-6.21.48-12.94 0 0 4.11-1.31 13.45 5.01a46.68 46.68 0 0 1 24.49 0c9.33-6.32 13.43-5.01 13.43-5.01 2.67 6.73.99 11.7.49 12.94 3.14 3.42 5.03 7.78 5.03 13.12 0 18.78-11.44 22.91-22.33 24.12 1.76 1.52 3.32 4.5 3.32 9.07 0 6.55-.06 11.83-.06 13.44 0 1.3.88 2.82 3.37 2.34 19.4-6.47 33.36-24.74 33.36-46.31C97.7 21.89 75.82 0 48.85 0Z"/></svg>Source</a>
+                <a class="lnk" href="https://huggingface.co/datasets/shubhamt0802/all_tasks_merged" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="">Dataset</a>
+                <a class="lnk" href="https://huggingface.co/shubhamt0802/smolvla_merged_policy" target="_blank" rel="noopener noreferrer"><img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="">Model</a>
+              </div>
+            </div>
+
+            <div class="media-bento fill" aria-label="LeHarvester media">
+              <button class="tile lead" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/Data_collection.mp4" data-poster="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/PXL_20260510_115846400.webp" data-title="LeHarvester demo footage">
+                <video muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/PXL_20260510_115846400.webp"><source src="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/Data_collection.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Demo footage</span><span>Open</span></span>
+              </button>
+              <button class="tile third" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/PXL_20260510_115834805.webp" data-title="LeHarvester task setup">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/PXL_20260510_115834805.webp" alt="LeHarvester fruit-harvesting setup with hanging fruit and collection cups">
+                <span class="cap"><span>Task setup</span></span>
+              </button>
+              <button class="tile third" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/PXL_20260510_115846400.webp" data-title="LeHarvester end-effector and targets">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/PXL_20260510_115846400.webp" alt="Close view of LeHarvester custom gripper and fruit targets">
+                <span class="cap"><span>End-effector</span></span>
+              </button>
+              <button class="tile third" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/Robot.jpeg" data-title="LeHarvester robot detail">
+                <img src="https://raw.githubusercontent.com/shubhamt2897/LeHarvester/main/data/Robot.jpeg" alt="LeHarvester SO-101 robot with custom harvesting gripper">
+                <span class="cap"><span>Robot detail</span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURE 06: Manufacturing Agent -->
+        <article class="feature flip reveal" id="ils">
+          <div class="feature-top">
+            <div class="feature-text">
+              <p class="feature-index">Industrial automation &middot;</p>
+              <h3 class="serif">Hierarchical Manufacturing Agent</h3>
+              <p class="role-line">PCB production scheduling &middot; Gemini orchestration &middot; vision-gated robot sorting</p>
+              <p>
+                A full-stack MES-style agent for PCB manufacturing: Gemini 2.5 Flash reads live ERP orders from Arke, schedules the day's production queue by deadline and priority, and drives each phase through to physical robot execution with a human always in the loop.
+              </p>
+              <ul class="pts">
+                <li><span class="n">01</span><div><strong>Daily order scheduling with Gemini</strong><span>Gemini reads Arke sales orders, resolves priority and deadline conflicts using EDF, and builds the day's production schedule across seven phases — all via natural language over Telegram.</span></div></li>
+                <li><span class="n">02</span><div><strong>VLA and vision gate accessed by Gemini</strong><span>Gemini triggers the EfficientNet-B0 inspection gate and the SO-101 ACT policy. It also opens the live camera feed so defects, correct parts, and robot motion can be watched in real time.</span></div></li>
+                <li><span class="n">03</span><div><strong>Closed-loop defect handling</strong><span>Failed inspection triggers reject trajectories and rework orders automatically; Gemini reports status and awaits operator approval before continuing.</span></div></li>
+              </ul>
+              <div class="chips"><span class="chip">Gemini 2.5 Flash</span><span class="chip">LeRobot ACT</span><span class="chip">EfficientNet</span><span class="chip">Telegram</span><span class="chip">Arke ERP</span></div>
+              <div class="links">
+                <a class="lnk" href="https://github.com/L99-hash/ILS_hackathon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 98 96" aria-hidden="true"><path d="M48.85 0C21.89 0 0 21.89 0 48.85c0 21.58 13.99 39.86 33.41 46.32 2.44.45 3.34-1.06 3.34-2.35 0-1.16-.04-5.01-.07-9.09-13.59 2.95-16.46-5.77-16.46-5.77-2.22-5.64-5.43-7.14-5.43-7.14-4.44-3.03.34-2.97.34-2.97 4.91.35 7.49 5.04 7.49 5.04 4.36 7.47 11.43 5.31 14.22 4.06.44-3.16 1.71-5.31 3.11-6.53-10.85-1.23-22.27-5.43-22.27-24.16 0-5.34 1.91-9.7 5.04-13.12-.51-1.24-2.18-6.21.48-12.94 0 0 4.11-1.31 13.45 5.01a46.68 46.68 0 0 1 24.49 0c9.33-6.32 13.43-5.01 13.43-5.01 2.67 6.73.99 11.7.49 12.94 3.14 3.42 5.03 7.78 5.03 13.12 0 18.78-11.44 22.91-22.33 24.12 1.76 1.52 3.32 4.5 3.32 9.07 0 6.55-.06 11.83-.06 13.44 0 1.3.88 2.82 3.37 2.34 19.4-6.47 33.36-24.74 33.36-46.31C97.7 21.89 75.82 0 48.85 0Z"/></svg>Source</a>
+                <a class="lnk" href="https://github.com/L99-hash/ILS_hackathon/tree/main/src/physical/data" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 98 96" aria-hidden="true"><path d="M48.85 0C21.89 0 0 21.89 0 48.85c0 21.58 13.99 39.86 33.41 46.32 2.44.45 3.34-1.06 3.34-2.35 0-1.16-.04-5.01-.07-9.09-13.59 2.95-16.46-5.77-16.46-5.77-2.22-5.64-5.43-7.14-5.43-7.14-4.44-3.03.34-2.97.34-2.97 4.91.35 7.49 5.04 7.49 5.04 4.36 7.47 11.43 5.31 14.22 4.06.44-3.16 1.71-5.31 3.11-6.53-10.85-1.23-22.27-5.43-22.27-24.16 0-5.34 1.91-9.7 5.04-13.12-.51-1.24-2.18-6.21.48-12.94 0 0 4.11-1.31 13.45 5.01a46.68 46.68 0 0 1 24.49 0c9.33-6.32 13.43-5.01 13.43-5.01 2.67 6.73.99 11.7.49 12.94 3.14 3.42 5.03 7.78 5.03 13.12 0 18.78-11.44 22.91-22.33 24.12 1.76 1.52 3.32 4.5 3.32 9.07 0 6.55-.06 11.83-.06 13.44 0 1.3.88 2.82 3.37 2.34 19.4-6.47 33.36-24.74 33.36-46.31C97.7 21.89 75.82 0 48.85 0Z"/></svg>Dataset</a>
+              </div>
+            </div>
+
+            <div class="media-bento" style="display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:130px; gap:10px;" aria-label="Manufacturing agent media">
+              <!-- Row 1: dashboard full width -->
+              <button class="tile" style="grid-column:span 6; grid-row:span 4;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/Dashboard.png" data-title="Manufacturing agent live dashboard">
+                <img src="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/Dashboard.png" alt="Manufacturing agent web dashboard with order progress, defects, Gantt chart">
+                <span class="cap"><span>Live dashboard</span><span>Open</span></span>
+              </button>
+              <!-- Row 2: three tiles side by side -->
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/correct.mp4" data-poster="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/factory_floor_setup.jpeg" data-title="Correct-part robot trajectory">
+                <video muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/factory_floor_setup.jpeg"><source src="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/correct.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Correct path</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="image" data-src="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/camera_angle_1.jpeg" data-title="Live camera feed — inspection area">
+                <img src="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/camera_angle_1.jpeg" alt="Live camera feed showing inspection area">
+                <span class="cap"><span>Live feed</span></span>
+              </button>
+              <button class="tile" style="grid-column:span 2; grid-row:span 2;" type="button" data-media-type="video" data-src="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/defective.mp4" data-poster="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/camera_angle_2.jpeg" data-title="Defect reject trajectory">
+                <video muted playsinline preload="metadata" poster="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/camera_angle_2.jpeg"><source src="https://raw.githubusercontent.com/L99-hash/ILS_hackathon/main/media/defective.mp4" type="video/mp4"></video>
+                <span class="play" aria-hidden="true">&#9654;</span>
+                <span class="cap"><span>Defect path</span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MORE WORK: simulation + RL + perception -->
+    <section class="section" id="more">
+      <div class="wrap-wide">
+        <div class="sec-head reveal">
+          <h2 class="serif">Simulation, Design, RL, and Perception</h2>
+          <span class="label">First-principles foundations</span>
+        </div>
+        <div class="slider-wrap">
+          <button class="slider-btn prev" aria-label="Scroll left">&#8592;</button>
+          <button class="slider-btn next" aria-label="Scroll right">&#8594;</button>
+          <div class="more-grid reveal" id="moreSlider">
+          <!-- WAREHOUSE: Gazebo intralogistics -->
+          <a class="more-card" id="warehouse" href="https://github.com/shubhamt2897/Autonomous-Warehouse-Intralogistics-Simulation" target="_blank" rel="noopener noreferrer">
+            <div class="more-media"><img src="https://raw.githubusercontent.com/shubhamt2897/Autonomous-Warehouse-Intralogistics-Simulation/main/media/top_view_layout.png" alt="Top view of the simulated warehouse with conveyors, sorting stations and AGVs"></div>
+            <div class="more-body">
+              <h3 class="serif">Autonomous Warehouse Intralogistics Simulation</h3>
+              <p>Cargo-loading warehouse modelled in Gazebo Harmonic: infeed conveyors, camera inspection, a FANUC sort station, T-junction sorters, and dual-arm AGVs for in-truck sorting.</p>
+              <span class="more-foot">Gazebo Harmonic &middot; FANUC &middot; AGVs &nbsp;&rarr;</span>
+            </div>
+          </a>
+          <!-- THESIS: Virtual Hose-Package Simulation -->
+          <button class="more-card" type="button" id="thesisCardBtn">
+            <div class="more-media"><img src="assets/thesis/comparison.png" alt="Simulated hose deformation compared side by side with the real ArUco-tracked robot hose"></div>
+            <div class="more-body">
+              <h3 class="serif">Masters Thesis: Virtual Hose-Package Simulation</h3>
+              <p>Real-time IK and damping-based deformation solver for robot hose/cable simulation, validated against real hardware with ArUco tracking. Master's thesis, Dürr Systems AG.</p>
+              <span class="more-foot">FABRIK IK &middot; Damping constraints &middot; 95.2% accuracy &nbsp;&rarr;</span>
+            </div>
+          </button>
+          <!-- SIMULATION & RL -->
+          <a class="more-card" href="https://github.com/shubhamt2897/industrial_rl_project" target="_blank" rel="noopener noreferrer">
+            <div class="more-media"><img src="https://raw.githubusercontent.com/shubhamt2897/industrial_rl_project/main/episodes_ultra_hq.gif" alt="Franka Panda arm trained with PPO reaching targets in PyBullet"></div>
+            <div class="more-body">
+              <h3 class="serif">RL Manipulation &mdash; Franka Panda</h3>
+              <p>State-based and vision (CNN) RL for a reaching task. PPO over 5M steps in PyBullet, progressing to RGB-D and MuJoCo.</p>
+              <span class="more-foot">PyBullet &middot; PPO &middot; MuJoCo &nbsp;&rarr;</span>
+            </div>
+          </a>
+          <a class="more-card" href="https://github.com/shubhamt2897/mujoco-dev" target="_blank" rel="noopener noreferrer">
+            <div class="more-media" style="position:relative;">
+              <video muted playsinline loop preload="metadata" poster="https://raw.githubusercontent.com/shubhamt2897/mujoco-dev/main/runs/kinematics/ur5e_forward/Figure_1.png" style="width:100%;height:100%;object-fit:cover;" onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0;">
+                <source src="https://raw.githubusercontent.com/shubhamt2897/mujoco-dev/main/runs/kinematics/ur5e_forward/Video%20Project%209.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="more-body">
+              <h3 class="serif">MuJoCo: Kinematics and Controls</h3>
+              <p>Custom FK, numerical IK, impedance control, and hybrid force-position control for UR5e and planar 3R, all derived and validated in MuJoCo simulation.</p>
+              <span class="more-foot">MuJoCo &middot; FK/IK &middot; Impedance control &nbsp;&rarr;</span>
+            </div>
+          </a>
+          <!-- PLACEHOLDER: Gymnasium Robotics -->
+          <a class="more-card" href="https://github.com/shubhamt2897/Gymnasium_Robotics_Tutorial" target="_blank" rel="noopener noreferrer">
+            <div class="more-media" style="background:#e7e2d7;"></div>
+            <div class="more-body">
+              <h3 class="serif">Gymnasium Robotics</h3>
+              <p>Reinforcement learning experiments with Gymnasium Robotics environments using Stable Baselines3, working toward goal-conditioned manipulation policies.</p>
+              <span class="more-foot">Gymnasium &middot; Stable Baselines3 &middot; RL &nbsp;&rarr;</span>
+            </div>
+          </a>
+          <!-- VISION / PERCEPTION -->
+          <a class="more-card" href="https://github.com/shubhamt2897/PCL_3D_BOundingBox" target="_blank" rel="noopener noreferrer">
+            <div class="more-media"><img src="https://raw.githubusercontent.com/shubhamt2897/PCL_3D_BOundingBox/main/docs/images/fused_best_iou0.70.png" alt="3D bounding box prediction on a point cloud"></div>
+            <div class="more-body">
+              <h3 class="serif">PCL 3D Bounding Box</h3>
+              <p>Deep learning pipeline for 3D bounding box prediction from point clouds. Two architectures — direct corner regression and rigid geometric constraint — with ONNX export and CPU inference benchmarking.</p>
+              <span class="more-foot">PointNet &middot; RGB-D &middot; ONNX &nbsp;&rarr;</span>
+            </div>
+          </a>
+          <a class="more-card" href="https://github.com/shubhamt2897/package_picking" target="_blank" rel="noopener noreferrer">
+            <div class="more-media"><img src="https://raw.githubusercontent.com/shubhamt2897/package_picking/main/results%20images/3D%20Grasp%20Detection.png" alt="3D grasp-point detection on a package with surface-normal arrow"></div>
+            <div class="more-body">
+              <h3 class="serif">Robotic Grasp Detection</h3>
+              <p>Vision system for optimal suction grasp points on logistics packages: YOLOv8 segmentation plus MiDaS depth estimation for 3D surface normals and real-world coordinates.</p>
+              <span class="more-foot">YOLOv8 &middot; MiDaS &middot; OpenCV &nbsp;&rarr;</span>
+            </div>
+          </a>
+          <!-- PLACEHOLDER: ROS2 / MoveIt UR5e -->
+          <a class="more-card" href="https://github.com/shubhamt2897/ros2_ws_UR_MoveIt" target="_blank" rel="noopener noreferrer">
+            <div class="more-media" style="background:#e7e2d7;"></div>
+            <div class="more-body">
+              <h3 class="serif">ROS2 / MoveIt &mdash; UR5e</h3>
+              <p>UR5e manipulation stack with Jacobian DLS IK, MuJoCo simulation, and RTDE testing on physical robot hardware.</p>
+              <span class="more-foot">ROS2 &middot; MoveIt &middot; UR5e &nbsp;&rarr;</span>
+            </div>
+          </a>
+          <a class="more-card" href="https://github.com/shubhamt2897/Penplotter" target="_blank" rel="noopener noreferrer">
+            <div class="more-media"><img src="https://raw.githubusercontent.com/shubhamt2897/Penplotter/master/media/FinalAssembly.jpg" alt="DIY XY pen plotter with ESP32, stepper motors, and belt-driven gantry"></div>
+            <div class="more-body">
+              <h3 class="serif">PenPlotter</h3>
+              <p>DIY XY pen plotter: ESP32-driven stepper motors on a belt and guide-rod gantry trace digital patterns onto paper, with the frame and pen holder designed from scratch in SolidWorks.</p>
+              <span class="more-foot"> SolidWorks &middot; Stepper motion  &middot; ESP32 &nbsp;&rarr;</span>
+            </div>
+          </a>
+          <a class="more-card" href="https://github.com/shubhamt2897/Quadrapod" target="_blank" rel="noopener noreferrer">
+            <div class="more-media" style="position:relative; overflow:hidden; aspect-ratio: 13 / 10;">
+              <video muted playsinline loop autoplay preload="metadata" style="width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.18, 1.08);transform-origin:center;">
+                <source src="assets/thesis/Quadrapod_Trot.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="more-body">
+              <h3 class="serif">Quadrapod</h3>
+              <p>MuJoCo quadruped robotics project for the Unitree A1, combining trot-gait state machines, kinematic trajectory generation, and dynamic control.</p>
+              <span class="more-foot">MuJoCo &middot; Quadruped control &middot; Trot gait &nbsp;&rarr;</span>
+            </div>
+          </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="wrap-wide">
+        <div class="sec-head reveal">
+          <h2 class="serif">Experience and background</h2>
+          <span class="label">Industry + research</span>
+        </div>
+        <div class="exp reveal">
+          <div>
+            <p class="grp label accent-label">Professional experience</p>
+            <div class="rows">
+              <article class="row">
+                <time>Dec 2026 &mdash; Present</time>
+                <div>
+                  <h3 class="serif">Technische Hochschule Deggendorf</h3>
+                  <p class="meta">Research Associate &middot; Intelligent Robotics &middot; Technologie Campus Cham, Germany</p>
+                  <p>Applied research in intelligent robotics.</p>
+                </div>
+              </article>
+              <article class="row">
+                <time>Oct 2026 &mdash; Dec 2026</time>
+                <div>
+                  <h3 class="serif">R3 Robotics</h3>
+                  <p class="meta">Junior Robotics Engineer &middot; EV Battery Disassembly &middot; Karlsruhe, Germany</p>
+                  <p>Built and validated EV battery disassembly recipes that combine taught KUKA motions, Keyence vision-based module localisation and MoveIt 2 motion planning, then tested them end to end on the robot cell.</p>
+                </div>
+              </article>
+              <article class="row">
+                <time>Jun 2024 &mdash; Sep 2025</time>
+                <div>
+                  <h3 class="serif">Dürr Systems AG</h3>
+                  <p class="meta">Working Student and Master's Thesis &middot; Robotics and Simulation &middot; Germany</p>
+                  <p>Real-time deformation solver for hose and cable behavior in simulation, a C#/.NET interop layer and live UI, multi-robot paint-cell virtual commissioning tools deployed for simulation engineers, and conducted virtual commissioning of projects for POC and pre-commissioning validation of paint cells.</p>
+                </div>
+              </article>
+              <article class="row">
+                <time>Apr 2021 &mdash; Apr 2022</time>
+                <div>
+                  <h3 class="serif">Mahindra &amp; Mahindra</h3>
+                  <p class="meta">Graduate Apprentice Trainee &middot; Manufacturing Automation and Robotics &middot; India</p>
+                  <p>FMEA-based validation protocols for automotive trim-line stations, multimodal sensor acquisition, and robotic deployment troubleshooting across dynamic production environments.</p>
+                </div>
+              </article>
+            </div>
+
+            <p class="grp spaced label accent-label">Education</p>
+            <div class="rows">
+              <article class="row">
+                <time>Oct 2022 &mdash; Feb 2026</time>
+                <div>
+                  <h3 class="serif">Hochschule Schmalkalden</h3>
+                  <p class="meta">M.Eng. Mechatronics and Robotics &middot; Germany</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="skill"><h4>Languages</h4><p>Python, C++, C#/.NET, MATLAB, Bash.</p></div>
+            <div class="skill"><h4>Robotics &amp; middleware</h4><p>ROS 2, MoveIt 2, FastAPI, Linux, WSL2, Docker, Git, GitLab CI/CD.</p></div>
+            <div class="skill"><h4>Simulation &amp; digital twins</h4><p>MuJoCo, Gazebo Harmonic, Isaac Sim, PyBullet, Tecnomatix Process Simulate, AnyLogic.</p></div>
+            <div class="skill"><h4>Learning &amp; agentic systems</h4><p>PyTorch, Stable-Baselines3, rsl_rl, LeRobot, Gymnasium, Claude Agent SDK, MCP servers, human-in-the-loop control.</p></div>
+            <div class="skill"><h4>Perception</h4><p>OpenCV, Ultralytics, PointNet, MiDaS, PCL, Roboflow, ONNX Runtime, NumPy, SciPy.</p></div>
+            <div class="skill"><h4>Experimentation</h4><p>Weights &amp; Biases, MLflow, TensorBoard, AWS SageMaker, Hugging Face Jobs.</p></div>
+            <div class="skill"><h4>Familiar</h4><p>JAX, RLlib, Google Cloud Platform, Slurm, Azure DevOps.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap-wide">
+        <div class="contact-inner reveal">
+          <div>
+            <p class="label accent-label" style="margin-bottom:18px;">Contact</p>
+            <h2 class="serif">Open to robotics, AI, and research opportunities.</h2>
+            <p style="margin-top:20px;">Based in Cham, Germany, and open to relocation. Most interested in roles that combine robot learning and physical AI for autonomous systems, with real-world robustness, simulation, and industrial manipulation at the core.</p>
+            <div class="masthead-foot" style="margin-top:28px;">
+              <a class="btn solid" href="mailto:shubhamt2897@gmail.com">Start a conversation</a>
+              <a class="btn" href="#" id="cvLinkFooter" target="_blank" rel="noopener noreferrer">Open CV</a>
+            </div>
+          </div>
+          <div class="clist">
+            <a href="tel:+4917655749410"><small>Phone</small><span>+49 176 5574 9410</span></a>
+            <a href="mailto:shubhamt2897@gmail.com"><small>Email</small><span>shubhamt2897@gmail.com</span></a>
+            <a href="https://www.linkedin.com/in/shubham-tangadpalliwar/" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small><span>shubham-tangadpalliwar</span></a>
+            <a href="https://github.com/shubhamt2897" target="_blank" rel="noopener noreferrer"><small>GitHub</small><span>shubhamt2897</span></a>
+            <span><small>Location</small><span>Cham, DE</span></span>
+          </div>
+        </div>
+        <footer>&copy; 2026 Shubham Tangadpalliwar</footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="media-modal" id="mediaModal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <span id="modalTitle">Media preview</span>
+      <button type="button" id="modalClose" aria-label="Close media preview">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <dialog class="info-modal" id="projectModal" aria-labelledby="projectTitle">
+    <div class="info-head">
+      <div>
+        <span class="label accent-label">Master's thesis &middot; Dürr Systems AG</span>
+        <h3 class="serif" id="projectTitle">Virtual Hose-Package Simulation</h3>
+      </div>
+      <button type="button" id="projectClose" aria-label="Close project details">&times;</button>
+    </div>
+    <div class="info-body">
+      <p>
+        Industrial robots normally simulate hoses and cables in virtual commissioning as rigid, proportionally-rotating
+        spheres &mdash; nothing like how a real hose sags and bends. I built a real-time deformation solver that models
+        the hose as a chain of segments solved with <strong>FABRIK inverse kinematics</strong>, then shaped with
+        <strong>spring-damper-style bending and stiffness constraints</strong> plus cylindrical collision handling, running
+        live inside Siemens Tecnomatix Process Simulate.
+      </p>
+      <div class="info-stats">
+        <div class="info-stat"><b>95.16%</b><span>Simulation accuracy</span></div>
+        <div class="info-stat"><b>0.084 m</b><span>Average RMSE</span></div>
+        <div class="info-stat"><b>~154 fps</b><span>Solve rate (6.5ms avg)</span></div>
+        <div class="info-stat"><b>22</b><span>Robot poses validated</span></div>
+      </div>
+
+      <h4 class="info-h4">Methodology</h4>
+      <p>
+        Each hose is modelled as a chain of linked segments. Every simulation step, <strong>FABRIK</strong>
+        (Forward And Backward Reaching Inverse Kinematics) solves the chain toward the target pose by
+        alternating backward and forward reaching passes over the segment positions, converging in only a
+        few iterations without any Jacobian or matrix inversion.
+      </p>
+      <p>
+        On top of that, a <strong>spring-damper-style constraint layer</strong> keeps the result physically
+        plausible: a global stiffness term damps segment displacement toward the hose's rest shape, while a
+        local per-joint angle constraint caps bending at each segment to the manufacturer's maximum bend
+        radius, rotating any excess angle back within limits. A separate cylindrical collision check pushes
+        segments out of robot links they'd otherwise pass through.
+      </p>
+      <p style="margin-bottom:0;">
+        FABRIK itself is <a class="lnk" style="display:inline-flex;" href="https://andreasaristidou.com/FABRIK" target="_blank" rel="noopener noreferrer">Dr. Andreas Aristidou's original algorithm</a> &mdash; the constraint layer above is my own addition for this thesis.
+      </p>
+
+      <h4 class="info-h4">Validation &mdash; ArUco marker tracking vs. real robot</h4>
+      <div class="info-gallery">
+        <button type="button" data-media-type="image" data-src="assets/thesis/setup.png" data-title="Test rig: KUKA robot, Intel RealSense camera, ArUco-marked hose">
+          <img src="assets/thesis/setup.png" alt="Test rig with KUKA robot arm, tripod-mounted RealSense camera, and ArUco-marked hose">
+          <span class="info-cap">Test rig setup</span>
+        </button>
+        <button type="button" data-media-type="image" data-src="assets/thesis/aruco-tracking.png" data-title="ArUco marker pose tracking on the real hose">
+          <img src="assets/thesis/aruco-tracking.png" alt="ArUco markers detected and tracked along the robot hose for ground-truth pose">
+          <span class="info-cap">ArUco marker pose tracking</span>
+        </button>
+        <button type="button" data-media-type="image" data-src="assets/thesis/comparison.png" data-title="Simulation result vs. actual ArUco-tracked robot result">
+          <img src="assets/thesis/comparison.png" alt="Side-by-side comparison of simulated hose deformation and real ArUco-tracked robot">
+          <span class="info-cap">Simulation vs. real robot</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    ["cvLinkNav", "cvLinkFooter"].forEach((id) => { const link = document.getElementById(id); if (link) link.href = CV_URL; });
+
+    const mediaModal = document.getElementById("mediaModal");
+    const modalBody = document.getElementById("modalBody");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalClose = document.getElementById("modalClose");
+    function clearModal() { modalBody.replaceChildren(); }
+
+    document.querySelectorAll("[data-media-type]").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        clearModal();
+        const type = tile.dataset.mediaType;
+        const title = tile.dataset.title || "Media preview";
+        const src = tile.dataset.src;
+        modalTitle.textContent = title;
+        if (type === "video") {
+          const video = document.createElement("video");
+          video.poster = tile.dataset.poster || "";
+          video.controls = true; video.muted = true; video.autoplay = true; video.playsInline = true; video.preload = "metadata";
+          const source = document.createElement("source");
+          source.src = src; source.type = "video/mp4";
+          video.append(source); modalBody.append(video); video.load();
+        } else {
+          const image = document.createElement("img");
+          image.src = src; image.alt = title; modalBody.append(image);
+        }
+        if (typeof mediaModal.showModal === "function") mediaModal.showModal();
+      });
+    });
+    modalClose?.addEventListener("click", () => mediaModal.close());
+    mediaModal?.addEventListener("close", clearModal);
+    mediaModal?.addEventListener("click", (event) => { if (event.target === mediaModal) mediaModal.close(); });
+
+    const projectModal = document.getElementById("projectModal");
+    const projectClose = document.getElementById("projectClose");
+    document.getElementById("thesisCardBtn")?.addEventListener("click", () => {
+      if (typeof projectModal.showModal === "function") projectModal.showModal();
+    });
+    projectClose?.addEventListener("click", () => projectModal.close());
+    projectModal?.addEventListener("click", (event) => { if (event.target === projectModal) projectModal.close(); });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    const spyLinks = Array.from(document.querySelectorAll(".nav-link[data-spy]"));
+    const spyTargets = spyLinks.map((link) => document.getElementById(link.dataset.spy)).filter(Boolean);
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          spyLinks.forEach((link) => link.classList.toggle("active", link.dataset.spy === id));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    spyTargets.forEach((t) => spyObserver.observe(t));
+
+    // Slider arrow buttons for the more-work section.
+    const slider = document.getElementById("moreSlider");
+    const prevBtn = document.querySelector(".slider-btn.prev");
+    const nextBtn = document.querySelector(".slider-btn.next");
+    const scrollAmount = () => slider.querySelector(".more-card")?.offsetWidth + 22 || 360;
+    prevBtn?.addEventListener("click", () => slider.scrollBy({ left: -scrollAmount(), behavior: "smooth" }));
+    nextBtn?.addEventListener("click", () => slider.scrollBy({ left: scrollAmount(), behavior: "smooth" }));
+  </script>
+</body>
+</html>
